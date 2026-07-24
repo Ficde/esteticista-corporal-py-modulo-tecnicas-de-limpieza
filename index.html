@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD Técnica de Limpieza, Hidratación Profunda y Complementos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 200px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Técnica de Limpieza, Hidratación Profunda y Complementos</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Definición y origen de la chocolaterapia, beneficios del cacao, conceptos de masaje reductor, categorías y grados de intensidad, protocolo facial y tipos de vendajes en yesoterapia.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Problemas de postura en decúbito, contraindicaciones del masaje y yesoterapia, importancia de la continuidad, riesgos de higiene y fallos en la aplicación de técnicas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Atención a embarazadas, manejo de alergias y dolor, selección de vendajes, protocolos de hidratación, uso de aparatología y seguimiento de resultados.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Preparación de mezclas, técnica de exfoliación, maniobras específicas de percusión y amasamiento, pasos de yesoterapia y remoción segura.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos del bienestar',
+                    title: 'definición de chocolaterapia',
+                    instruction: 'explica qué es la chocolaterapia y cómo se aplica habitualmente',
+                    tutor: 'piensa en la mezcla utilizada para aplicaciones corporales y faciales que busca liberar tensiones.',
+                    explanation: 'es un <strong>tratamiento</strong> estético que utiliza chocolate con <strong>aceites</strong> esenciales mediante <strong>masajes</strong> y envoltorios para nutrir la piel.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['tratamient', 'aceit', 'masaj', 'estetic', 'utiliz', 'chocolat', 'esencial', 'mediant', 'envolvori', 'nutrir'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'raíces históricas',
+                    title: 'origen de la terapia de cacao',
+                    instruction: 'describe qué civilizaciones antiguas iniciaron el uso del chocolate con fines medicinales.',
+                    tutor: 'busca las culturas que consideraban al chocolate como un "regalo de los dioses".',
+                    explanation: 'la <strong>historia</strong> se remonta a los <strong>mayas</strong> y aztecas, quienes daban usos ceremoniales y <strong>medicinales</strong> a esta sustancia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['histori', 'may', 'medicinal', 'remont', 'aztec', 'quien', 'daban', 'us', 'ceremonial', 'sustanc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'composición nutricional',
+                    title: 'principios activos del cacao',
+                    instruction: 'identifica los componentes y vitaminas que hacen del chocolate un alimento de alta nutrición para la piel.',
+                    items: [
+                        { text: 'Magnesio y fósforo', correct: true },
+                        { text: 'Vitaminas A, E y B', correct: true },
+                        { text: 'Antioxidantes', correct: true },
+                        { text: 'Ácido sulfúrico concentrado', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'revisa los beneficios antioxidantes y nutricionales mencionados en la Unidad 5.',
+                    explanation: 'el chocolate aporta <strong>magnesio</strong>, <strong>fósforo</strong> y <strong>vitaminas</strong> fundamentales para combatir los signos del envejecimiento cutáneo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'estética integral',
+                    title: 'el masaje reductor y modelador',
+                    instruction: 'define en qué consiste el masaje reductor y cuál es su objetivo principal según el texto.',
+                    tutor: 'considera la acción rítmica que se ejerce sobre el cuerpo sin llegar a lastimarlo.',
+                    explanation: 'son <strong>técnicas</strong> manuales que buscan <strong>presionar</strong> y frotar rítmicamente los <strong>tejidos</strong> para abarcar el campo estético integral.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['tecnic', 'presionar', 'tejid', 'manual', 'buscan', 'frotar', 'ritmicament', 'abarcar', 'camp', 'estetic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'metodología manual',
+                    title: 'categorías de las maniobras',
+                    instruction: 'Completar la frase<br><br>las maniobras se dividen en ___, donde trabaja una mano y luego la otra, o al ___, que son a dos manos.',
+                    blanks: ['alternada', 'unísono'],
+                    tutor: 'busca las dos categorías de ejecución descritas para los masajes modeladores.',
+                    explanation: 'el masaje se ejecuta de forma <strong>alternada</strong> o al <strong>unísono</strong> para generar el calor necesario en la zona.'
+                },
+                {
+                    type: 'text',
+                    badge: 'cuidado del cutis',
+                    title: 'objetivo de la limpieza facial',
+                    instruction: 'explica qué busca lograr un tratamiento de limpieza facial profunda realizado por profesionales.',
+                    tutor: 'reflexiona sobre la eliminación de sebo y células muertas para revitalizar el rostro.',
+                    explanation: 'este tratamiento elimina <strong>impurezas</strong> y células muertas, desobstruyendo los <strong>poros</strong> y mejorando notablemente la <strong>oxigenación</strong> facial.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['impurez', 'por', 'oxigenac', 'tratamient', 'elimin', 'celul', 'muert', 'desobstruyend', 'mejorand', 'facial'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'secuencia técnica',
+                    title: 'pasos del protocolo facial',
+                    instruction: 'selecciona los pasos correctos que componen una limpieza facial profunda.',
+                    items: [
+                        { text: 'Vaporización', correct: true },
+                        { text: 'Extracción de impurezas', correct: true },
+                        { text: 'Tonificación e hidratación', correct: true },
+                        { text: 'Criocirugía avanzada', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue el orden lógico desde la apertura de poros hasta el sellado final con protector solar.',
+                    explanation: 'el protocolo incluye la <strong>vaporización</strong>, la <strong>extracción</strong> de puntos negros y la <strong>tonificación</strong> para equilibrar el pH.'
+                },
+                {
+                    type: 'text',
+                    badge: 'terapias de moldeo',
+                    title: 'concepto de yesoterapia',
+                    instruction: 'define qué es la yesoterapia y qué tipo de material se utiliza específicamente en estética.',
+                    tutor: 'diferencia este material del usado en traumatología, destacando su ligereza y secado rápido.',
+                    explanation: 'utiliza un yeso <strong>lipolítico</strong> que aumenta el <strong>calor</strong> corporal para potenciar la acción <strong>reductora</strong> y reafirmante.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['lipolitic', 'calor', 'reductor', 'utiliz', 'yes', 'aument', 'corporal', 'potenciar', 'accion', 'reafirmant'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'variantes de tratamiento',
+                    title: 'tipos de vendas por color',
+                    instruction: 'Marca afirmaciones correctas sobre las propiedades de los vendajes.',
+                    items: [
+                        { text: 'La venda rosa contiene centella asiática y previene estrías.', color: 'green' },
+                        { text: 'La venda negra solo se usa para hidratar pieles secas.', color: 'red' },
+                        { text: 'El vendaje azul reduce celulitis y es apto para piel sensible.', color: 'green' },
+                        { text: 'La venda amarilla se usa para diluir nódulos grasos.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia cada color con los principios activos específicos como el azuleno o el castaño de indias.',
+                    explanation: 'los vendajes <strong>rosa</strong>, <strong>azul</strong> y <strong>amarillo</strong> contienen activos como <strong>centella</strong> asiática para tratar celulitis y grasa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'regeneración dérmica',
+                    title: 'importancia de la hidratación profunda',
+                    instruction: 'explica qué se consigue con la hidratación profunda corporal según los tratamientos dermoestéticos.',
+                    tutor: 'considera cómo este tratamiento repara la piel seca o dañada por agentes externos.',
+                    explanation: 'se logra aportar <strong>luminosidad</strong> y <strong>elasticidad</strong> a la piel dañada por el <strong>sol</strong> mediante productos eficaces.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['luminosidad', 'elasticidad', 'sol', 'logr', 'aportar', 'piel', 'dañad', 'mediant', 'product', 'eficaz'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'fisiología postural',
+                    title: 'tensión en decúbito supino',
+                    instruction: 'analiza por qué la posición de decúbito supino extendida no es la más correcta desde un punto de vista fisiológico.',
+                    tutor: 'observa qué sucede con los músculos de la cadera cuando las piernas están totalmente estiradas.',
+                    explanation: 'la extensión tensa el <strong>psoas</strong> iliaco, generando una <strong>tensión</strong> que tira de las vértebras <strong>lumbares</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['psoas', 'tension', 'lumbar', 'extens', 'tens', 'iliac', 'generand', 'tir', 'vertebr', 'fisiologic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'errores de posicionamiento',
+                    title: 'hiperlordosis en decúbito prono',
+                    instruction: 'explica el problema que surge al estar boca abajo con las caderas extendidas y cómo afecta la columna.',
+                    tutor: 'piensa en el desplazamiento del hueso iliaco cuando los flexores están rígidos.',
+                    explanation: 'la <strong>tensión</strong> de los flexores provoca <strong>anteversión</strong> del iliaco y una marcada <strong>hiperlordosis</strong> lumbar.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['tension', 'anteversi', 'hiperlordosis', 'flexor', 'provoc', 'iliac', 'marcad', 'lumbar', 'posicionamient', 'column'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'seguridad del paciente',
+                    title: 'contraindicaciones generales del masaje',
+                    instruction: 'identifica las situaciones en las que el profesional debe abstenerse de realizar un masaje reductor.',
+                    items: [
+                        { text: 'Fiebre o hemorragias', correct: true },
+                        { text: 'Heridas abiertas', correct: true },
+                        { text: 'Dolor de causa desconocida', correct: true },
+                        { text: 'Piel limpia y sana', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los estados patológicos que podrían agravarse con el estímulo circulatorio del masaje.',
+                    explanation: 'no se debe masajear ante <strong>fiebre</strong>, <strong>heridas</strong> abiertas o <strong>hemorragias</strong> para proteger la salud del cliente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'eficacia del tratamiento',
+                    title: 'la necesidad de continuidad',
+                    instruction: 'fundamenta por qué se requieren entre 10 y 12 sesiones para ver resultados reales en un masaje reductor.',
+                    tutor: 'considera el tiempo que necesitan los tejidos para comenzar a movilizar lo acumulado por años.',
+                    explanation: 'son necesarias múltiples <strong>sesiones</strong> con <strong>continuidad</strong> para que los tejidos eliminen la <strong>grasa</strong> acumulada.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sesion', 'continuidad', 'gras', 'necesari', 'multipl', 'tejid', 'elimin', 'acumulad', 'tratamient', 'eficaci'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'riesgos en yesoterapia',
+                    title: 'contraindicaciones del yeso lipolítico',
+                    instruction: 'Completar la frase<br><br>la yesoterapia está contraindicada ante la ___ muscular, problemas ___ o durante el ___.',
+                    blanks: ['atrofia', 'lumbares', 'embarazo'],
+                    tutor: 'identifica los problemas físicos y estados biológicos que impiden el uso de vendajes compresivos.',
+                    explanation: 'se debe evitar en caso de <strong>atrofia</strong>, lesiones <strong>lumbares</strong> o durante el <strong>embarazo</strong> por seguridad.'
+                },
+                {
+                    type: 'text',
+                    badge: 'límites de la técnica',
+                    title: 'masaje reductor vs. relajante',
+                    instruction: 'critica la idea de que el masaje reductor es una terapia de relax basándote en la intensidad requerida.',
+                    tutor: 'recuerda que se aplican movimientos para disolver depósitos de grasa estáticos.',
+                    explanation: 'utiliza técnicas <strong>fuertes</strong> e <strong>intensas</strong> diseñadas para <strong>moldear</strong> la figura, por lo que no es relajante.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['fuert', 'intens', 'moldear', 'utiliz', 'tecnic', 'diseñad', 'figur', 'no', 'es', 'relajant'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'instrumental de seguridad',
+                    title: 'uso de tijeras punta romana',
+                    instruction: 'explica por qué es obligatorio usar tijeras de punta redonda al retirar un tratamiento de yesoterapia.',
+                    items: [
+                        { text: 'No dañar la piel', correct: true },
+                        { text: 'Obligatoriedad por protocolo', correct: true },
+                        { text: 'Mayor precisión de corte', correct: false },
+                        { text: 'Para cortar plástico fácilmente', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'piensa en la cercanía de la herramienta con el cuerpo del cliente al finalizar el secado.',
+                    explanation: 'el uso de punta <strong>romana</strong> es una <strong>obligatoriedad</strong> del <strong>protocolo</strong> para <strong>no</strong> dañar la piel.'
+                },
+                {
+                    type: 'text',
+                    badge: 'patología cutánea',
+                    title: 'prevención del acné facial',
+                    instruction: 'analiza cómo la limpieza profesional ayuda a prevenir la formación de espinillas y puntos negros.',
+                    tutor: 'enfócate en la eliminación del exceso de sebo que tapona los canales de salida.',
+                    explanation: 'al eliminar la <strong>obstrucción</strong> de los <strong>poros</strong>, se logra la <strong>prevención</strong> eficaz del acné.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['obstrucc', 'prevenc', 'por', 'elimin', 'logr', 'eficaz', 'acne', 'cutane', 'limpiez', 'profesional'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'ergonomía estética',
+                    title: 'ventajas de la postura correcta',
+                    instruction: 'Marca afirmaciones sobre los beneficios de posicionar bien al paciente.',
+                    items: [
+                        { text: 'Permite mejor control de las maniobras.', color: 'green' },
+                        { text: 'Aumenta innecesariamente el gasto energético del profesional.', color: 'red' },
+                        { text: 'Facilita el ritmo respiratorio del cliente.', color: 'green' },
+                        { text: 'Libera tensiones y rigidez articular.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera tanto la comodidad del usuario como la eficiencia del esteticista durante el protocolo.',
+                    explanation: 'una postura <strong>correcta</strong> mejora el <strong>ritmo</strong> respiratorio y permite un mejor <strong>control</strong> de las maniobras.'
+                },
+                {
+                    type: 'text',
+                    badge: 'compromiso del cliente',
+                    title: 'factores de éxito en yesoterapia',
+                    instruction: 'explica qué factores externos al gabinete son necesarios para que la yesoterapia sea realmente eficaz.',
+                    tutor: 'reflexiona sobre los hábitos diarios de comida y movimiento del usuario.',
+                    explanation: 'requiere la <strong>colaboración</strong> del cliente manteniendo una <strong>alimentación</strong> equilibrada y una vida no <strong>sedentaria</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['alimentac', 'sedentari', 'colaborac', 'requier', 'client', 'manteniend', 'equilibrad', 'vid', 'no', 'exitos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'atención especializada',
+                    title: 'la cliente embarazada',
+                    instruction: 'relata qué posición debe adoptar una embarazada de tres meses para acceder a su musculatura posterior de forma segura.',
+                    tutor: 'busca la variante técnica que evita el decúbito prono y mejora la circulación hacia el feto.',
+                    explanation: 'se usa el decúbito <strong>lateral</strong> para reducir la <strong>presión</strong> sobre el <strong>útero</strong> y facilitar la respiración.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['lateral', 'presion', 'uter', 'se', 'us', 'decubit', 'reducir', 'sobr', 'facilitar', 'respirac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'triaje en cabina',
+                    title: 'cliente con dolor desconocido',
+                    instruction: 'Marca la conducta correcta si un usuario refiere un dolor agudo de origen incierto antes del masaje.',
+                    items: [
+                        { text: 'Proceder con el masaje para aliviar el síntoma.', color: 'red' },
+                        { text: 'Suspender el tratamiento y recomendar consulta médica.', color: 'green' },
+                        { text: 'El dolor sin causa conocida es una contraindicación.', color: 'green' },
+                        { text: 'Aplicar chocolate caliente para calmar la zona.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'recuerda las reglas de seguridad sobre patologías no diagnosticadas antes de cualquier manipulación manual.',
+                    explanation: 'el <strong>dolor</strong> sin causa es una <strong>contraindicación</strong> que obliga a suspender cualquier <strong>masaje</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'elección de insumos',
+                    title: 'vendaje para piel sensible',
+                    instruction: 'propone el color de venda de yesoterapia ideal para una cliente con piel reactiva que desea reducir celulitis.',
+                    tutor: 'identifica el componente calmante que se combina con extractos de algas marinas.',
+                    explanation: 'se debe elegir la venda <strong>azul</strong>, ya que contiene <strong>azuleno</strong> y es ideal para piel <strong>sensible</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['azul', 'azuleno', 'sensibl', 'se', 'deb', 'elegir', 'vend', 'ya', 'contien', 'ideal'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'cierre de sesión',
+                    title: 'finalización del tratamiento',
+                    instruction: 'identifica las acciones que el profesional debe realizar una vez terminado el protocolo de chocolaterapia.',
+                    items: [
+                        { text: 'Aplicar Chocolate Body Cream', correct: true },
+                        { text: 'Acompañar y aconsejar al cliente', correct: true },
+                        { text: 'Incorporar al cliente con delicadeza', correct: true },
+                        { text: 'Dejar que el cliente se vista solo sin ayuda', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca el "toque final" y la atención post-tratamiento descrita en el paso a paso.',
+                    explanation: 'el tratamiento concluye aplicando <strong>Body Cream</strong>, incorporando al cliente con <strong>delicadeza</strong> y brindando <strong>consejos</strong> finales.'
+                },
+                {
+                    type: 'text',
+                    badge: 'higiene facial avanzada',
+                    title: 'uso de la alta frecuencia',
+                    instruction: 'describe en qué momento y con qué fin se utiliza la alta frecuencia durante la limpieza de cutis.',
+                    tutor: 'piensa en el paso posterior a la eliminación de puntos negros y espinillas.',
+                    explanation: 'se utiliza tras la <strong>extracción</strong> para <strong>descongestionar</strong> la piel mediante el uso de alta <strong>frecuencia</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['extracci', 'descongestionar', 'frecuenci', 'se', 'utiliz', 'tras', 'piel', 'mediant', 'us', 'alt'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'intensidad del estímulo',
+                    title: 'niveles de presión en masaje',
+                    instruction: 'Marca las definiciones correctas para cada grado de intensidad de masaje.',
+                    items: [
+                        { text: 'Superficial: Suavemente y sin apenas presión.', color: 'green' },
+                        { text: 'Media: Gran presión e intensidad máxima.', color: 'red' },
+                        { text: 'Profunda: Implica gran presión sobre los tejidos.', color: 'green' },
+                        { text: 'Media: Más presión, pero sin fuerza excesiva.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'diferencia entre el roce inicial y las maniobras necesarias para disolver depósitos de grasa.',
+                    explanation: 'existen tres grados: <strong>superficial</strong>, media y <strong>profunda</strong>, aplicados según la <strong>presión</strong> requerida.'
+                },
+                {
+                    type: 'text',
+                    badge: 'recuperación corporal',
+                    title: 'faja de yesoterapia post-parto',
+                    instruction: 'relata las ventajas de utilizar una faja de yesoterapia ajustable en una cliente que acaba de dar a luz.',
+                    tutor: 'considera que este modelo permite ir ajustando el cordón a medida que se reduce de talla.',
+                    explanation: 'la <strong>faja</strong> es ideal para la <strong>modelación</strong> post <strong>parto</strong> ya que es removible y ajustable.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['faj', 'modelac', 'part', 'es', 'ideal', 'post', 'ya', 'removibl', 'ajustabl', 'yesoterapi'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'gestión de fajas',
+                    title: 'determinación de tallas',
+                    instruction: 'selecciona los rangos de medida de cintura correctos para elegir la talla de faja de yesoterapia.',
+                    items: [
+                        { text: 'S (71-80 cm)', correct: true },
+                        { text: 'M (81-90 cm)', correct: true },
+                        { text: 'XL (101-110 cm)', correct: true },
+                        { text: 'XS (50-60 cm)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'revisa el instructivo de preparación y el cuadro de medidas por centímetros.',
+                    explanation: 'las tallas se eligen midiendo la <strong>cintura</strong>, variando desde <strong>S</strong> hasta <strong>XL</strong> según los centímetros.'
+                },
+                {
+                    type: 'text',
+                    badge: 'corrección postural',
+                    title: 'alivio lumbar en camilla',
+                    instruction: 'explica qué recurso debe usar el masajista si el cliente se siente incómodo boca arriba por tensión lumbar.',
+                    tutor: 'busca el accesorio que se coloca bajo los huecos de las rodillas para rectificar la columna.',
+                    explanation: 'se debe introducir un <strong>almohadón</strong> <strong>cilíndrico</strong> bajo los huecos <strong>poplíteos</strong> para relajar las lumbares.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['almohadon', 'cilindric', 'popliteo', 'se', 'deb', 'introducir', 'baj', 'huec', 'relajar', 'lumbar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'aromaterapia aplicada',
+                    title: 'beneficios del Chocolate Oil Massage',
+                    instruction: 'Marca beneficios de combinar cacao con aceites esenciales.',
+                    items: [
+                        { text: 'Frena los signos de la edad por su poder antioxidante.', color: 'green' },
+                        { text: 'Aumenta los niveles de estrés acumulado.', color: 'red' },
+                        { text: 'Mima los sentidos con su aroma relajante.', color: 'green' },
+                        { text: 'Ayuda a reafirmar tejidos y mejorar la silueta.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera el impacto tanto en la piel como en el estado de ánimo mediante la liberación de endorfinas.',
+                    explanation: 'el masaje con <strong>chocolate</strong> posee poder <strong>antioxidante</strong>, ayuda a <strong>reafirmar</strong> y mima los <strong>sentidos</strong>.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'logística de cabina',
+                    title: 'materiales para chocolaterapia',
+                    instruction: 'identifica los elementos necesarios para iniciar el protocolo paso a paso de tratamiento con chocolate.',
+                    items: [
+                        { text: 'Plástico para camilla', correct: true },
+                        { text: 'Crema pulidora', correct: true },
+                        { text: 'Mezcla de cacao y aceites', correct: true },
+                        { text: 'Yeso de traumatología', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'revisa el paso 1 y 2 del protocolo detallado en el manual.',
+                    explanation: 'se requiere colocar un <strong>plástico</strong>, preparar la <strong>crema</strong> pulidora y la <strong>mezcla</strong> de cacao.'
+                },
+                {
+                    type: 'text',
+                    badge: 'taller de yesoterapia',
+                    title: 'preparación de las vendas',
+                    instruction: 'describe el procedimiento correcto para mojar y aplicar las vendas de yeso sobre la zona a tratar.',
+                    tutor: 'considera la temperatura del agua y el cuidado al manipular las fibras impregnadas.',
+                    explanation: 'se sumergen en agua <strong>templada</strong> sin <strong>retorcerlas</strong>, eliminando solo el agua <strong>sobrante</strong> antes de aplicar.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['templad', 'retorcerl', 'sobrant', 'se', 'sumergen', 'agu', 'sin', 'eliminand', 'sol', 'ant'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'preparación magistral',
+                    title: 'mezcla de termo-chocolate',
+                    instruction: 'Completar la frase<br><br>se deben mezclar ___ grs de producto con ___ ml de agua hasta lograr la ___.',
+                    blanks: ['200', '120', 'homogenización'],
+                    tutor: 'busca las medidas exactas para el producto autocalentable que alcanza los 50°C.',
+                    explanation: 'para la <strong>homogenización</strong> perfecta se usan <strong>200</strong> gramos de producto y <strong>120</strong> ml de agua.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'técnicas de percusión',
+                    title: 'ejecución de percusión copa',
+                    instruction: 'Marca los pasos técnicos para realizar esta maniobra activante.',
+                    items: [
+                        { text: 'Las manos se colocan ahuecadas como para beber agua.', color: 'green' },
+                        { text: 'Se debe golpear de manera lenta y pausada.', color: 'red' },
+                        { text: 'Producirá un ruido hueco especial al impactar.', color: 'green' },
+                        { text: 'Se realiza golpeteando alternadamente.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza la forma de la mano y la velocidad del golpe sobre la zona abdominal o muscular.',
+                    explanation: 'la <strong>percusión</strong> copa se realiza de forma <strong>alternada</strong> produciendo un ruido <strong>hueco</strong> estimulante.'
+                },
+                {
+                    type: 'text',
+                    badge: 'manipulación de tejidos',
+                    title: 'técnica de pellizcado',
+                    instruction: 'explica el procedimiento manual para realizar un pellizcado eficaz y no doloroso.',
+                    tutor: 'enfócate en la toma de piel entre los dedos en superficies poco extensas.',
+                    explanation: 'se toman pequeñas <strong>porciones</strong> de piel entre los dedos <strong>pulgar</strong> e <strong>índice</strong> para estimular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['porc', 'pulgar', 'indic', 'se', 'toman', 'pequeñ', 'piel', 'entr', 'ded', 'estimular'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'instrumental estético',
+                    title: 'herramientas para extracción facial',
+                    instruction: 'identifica los instrumentos permitidos para realizar la extracción de impurezas en una limpieza profunda.',
+                    items: [
+                        { text: 'Quita comedones', correct: true },
+                        { text: 'Espátula ultrasónica', correct: true },
+                        { text: 'Alta frecuencia (para descongestionar)', correct: true },
+                        { text: 'Pinzas de depilar comunes', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'revisa el paso 4 del protocolo facial sobre la remoción de puntos negros y blancos.',
+                    explanation: 'se utiliza el <strong>quita</strong> comedones o la <strong>espátula</strong> ultrasónica, finalizando con alta <strong>frecuencia</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'taller de exfoliación',
+                    title: 'movimientos de pulido corporal',
+                    instruction: 'describe la técnica de movimiento y el tiempo recomendado para exfoliar zonas gruesas como glúteos o talones.',
+                    tutor: 'busca el tiempo de masaje necesario para preparar la piel antes de la chocolaterapia.',
+                    explanation: 'se realizan movimientos <strong>circulares</strong> <strong>delicadamente</strong> durante 3 o 4 <strong>minutos</strong> en cada zona.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['circular', 'minut', 'delicadament', 'se', 'realizan', 'movimient', 'durant', 'cad', 'zon', 'exfoliac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'maniobras sedantes',
+                    title: 'técnica de vibración',
+                    instruction: 'Marca reglas para la aplicación correcta de vibraciones manuales.',
+                    items: [
+                        { text: 'Las manos no deben separarse nunca de la piel.', color: 'green' },
+                        { text: 'Consiste en sacudidas rápidas transmitidas al tejido.', color: 'green' },
+                        { text: 'Se debe realizar solo con la palma rígida.', color: 'red' },
+                        { text: 'Tiene una acción sedante sobre los nervios.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera la yema de los dedos y el efecto de temblor fino y continuo sobre el paciente.',
+                    explanation: 'la <strong>vibración</strong> transmite <strong>sacudidas</strong> rápidas con efecto <strong>sedante</strong> sin despegar las manos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'remoción de yeso',
+                    title: 'finalización del vendaje lipolítico',
+                    instruction: 'explica los pasos finales al retirar el yeso y qué producto se aplica para concluir.',
+                    tutor: 'recuerda el tipo de tijera y la necesidad de hidratar la piel al terminar.',
+                    explanation: 'se debe tener cuidado al <strong>cortarlo</strong> con tijeras de punta <strong>romana</strong>, terminando con la aplicación de <strong>crema</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cortarl', 'roman', 'crem', 'se', 'deb', 'ten', 'cuidad', 'tijer', 'punt', 'terminand'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'cierre de yesoterapia',
+                    title: 'procedimiento paso a paso final',
+                    instruction: 'ordena mentalmente las acciones finales del tratamiento de yeso y selecciona las correctas según el paso 8, 9 y 10.',
+                    items: [
+                        { text: 'Respetar tiempo de exposición', correct: true },
+                        { text: 'Cortar con tijera punta romana', correct: true },
+                        { text: 'Aplicar crema final', correct: true },
+                        { text: 'Retirar el yeso tirando con fuerza', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue estrictamente las observaciones sobre el corte y el cuidado de la piel.',
+                    explanation: 'se respeta el <strong>tiempo</strong>, se corta con punta <strong>romana</strong> y se aplica <strong>crema</strong> para finalizar.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
